@@ -61,7 +61,12 @@ class LavirintAnimacija:
 <style>
     .toolbar-kontejner {{
          display: flex;
+         flex-direction: column;
          margin-bottom: 10px;
+    }}
+    .toolbar-line{{
+        display: flex;
+        align-items: center;
     }}
     .prikaz-kontejner {{
          display: flex;
@@ -69,10 +74,25 @@ class LavirintAnimacija:
     .vreme {{
         width: 300px;
     }}
+
+    .speed-label{{
+        height: 20px;
+        width: 200px;
+    }}
+    .speed{{
+        height: 20px;
+        width: 100px;
+    }}
 </style>
 <div class="toolbar-kontejner">
-<button id="{prikaz_id}_pusti">▶</button>
-<input id="{prikaz_id}_vreme" type="range" min="0" max="100" value="0" step="1" class="vreme">
+    <div class="toolbar-line">
+        <button id="{prikaz_id}_pusti">▶</button>
+        <input id="{prikaz_id}_vreme" type="range" min="0" max="100" value="0" step="1" class="vreme">
+    </div>
+    <div class="toolbar-line">
+        <label id="{prikaz_id}_speed_label" class="speed-label">Brzina:</label>
+        <input id="{prikaz_id}_speed" type="number" min="1" max="100" value="1" class="speed">
+    </div>
 </div>
 <div class="prikaz-kontejner">
 
@@ -121,6 +141,7 @@ class LavirintAnimacija:
     let prikaz = document.getElementById("{prikaz_id}_prikaz");
     let vreme = document.getElementById("{prikaz_id}_vreme");
     let pusti = document.getElementById("{prikaz_id}_pusti");
+    let brzina = document.getElementById("{prikaz_id}_speed");
     vreme.setAttribute("max", pretraga.length + putanja.length);
     for(t in tileset) {{
         let maska = document.createElementNS("http://www.w3.org/2000/svg", "mask");
@@ -269,7 +290,7 @@ class LavirintAnimacija:
                 }}
                 vreme.value = Number(vreme.value) + 1;
                 vreme.dispatchEvent(new Event("input"));
-            }}, 100);
+            }}, 100 / +brzina.value);
             vreme.setAttribute("disabled", "");
         }}
     }}
