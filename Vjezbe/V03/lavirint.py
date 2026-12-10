@@ -77,11 +77,10 @@ class LavirintAnimacija:
 
     .speed-label{{
         height: 20px;
-        width: 200px;
     }}
     .speed{{
         height: 20px;
-        width: 100px;
+        width: 300px;
     }}
 </style>
 <div class="toolbar-kontejner">
@@ -91,7 +90,7 @@ class LavirintAnimacija:
     </div>
     <div class="toolbar-line">
         <label id="{prikaz_id}_speed_label" class="speed-label">Brzina:</label>
-        <input id="{prikaz_id}_speed" type="number" min="1" max="100" value="1" class="speed">
+        <input id="{prikaz_id}_speed" type="range" min="1" max="100" value="1" step="1" class="speed">
     </div>
 </div>
 <div class="prikaz-kontejner">
