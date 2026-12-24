@@ -1,0 +1,5 @@
+- https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset/data
+- https://www.kaggle.com/code/joshuaswords/predicting-a-stroke-shap-lime-explainer-eli5
+- https://www.kaggle.com/code/hasibalmuzdadid/brain-stroke-analysis-accuracy-96-03
+- https://www.kaggle.com/code/thomaskonstantin/analyzing-and-modeling-stroke-data?scriptVersionId=67578180&cellId=6
+- https://medium.com/@nminh.hoang1023/handling-imbalanced-data-in-classification-problems-7de598c1059f
